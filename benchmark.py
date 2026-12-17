@@ -2,7 +2,7 @@
 # /// script
 # requires-python = ">=3.13"
 # dependencies = [
-#     "chalc>=18.0.0",
+#     "chalc>=18.0.1",
 #     "numpy>=2.0",
 # ]
 # ///
@@ -221,7 +221,12 @@ def run_worker_subprocess(
         str(grid_res),
         filt_name,
     ]
-    proc = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    proc = subprocess.run(cmd, check=False, capture_output=True, text=True)
+    if proc.returncode != 0:
+        if proc.stderr:
+            sys.stderr.write(proc.stderr)
+            sys.stderr.flush()
+        proc.check_returncode()
     return json.loads(proc.stdout.strip().splitlines()[-1])
 
 
