@@ -1,5 +1,6 @@
-# Populated LaTeX table written by benchmark.py
+# Generated benchmark outputs written by benchmark.py
 benchmark_table.tex
+benchmark_results.json
 
 # Python / uv artifacts
 __pycache__/

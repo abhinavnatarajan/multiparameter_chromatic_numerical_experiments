@@ -16,7 +16,8 @@ unit spheres ``S^{d-1}``.
 
 Each benchmark case executes in an isolated subprocess so OS peak resident memory
 (``VmHWM`` on Linux, ``ru_maxrss`` fallback elsewhere) captures native C++ (CGAL, Eigen,
-NLopt, TBB) and NumPy allocations accurately. After running all cases, the script reads
+NLopt, TBB) and NumPy allocations accurately. After running all cases, the script writes
+the raw benchmark measurements and run metadata to ``benchmark_results.json``, reads
 ``table_template.tex``, substitutes all ``{{...}}`` placeholder tokens, and writes the
 populated LaTeX table to ``benchmark_table.tex``.
 """
@@ -24,6 +25,7 @@ populated LaTeX table to ``benchmark_table.tex``.
 from __future__ import annotations
 
 import argparse
+import datetime
 import gc
 import importlib.metadata
 import json
@@ -43,6 +45,7 @@ import numpy as np
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_TEMPLATE = SCRIPT_DIR / "table_template.tex"
 DEFAULT_OUTPUT = SCRIPT_DIR / "benchmark_table.tex"
+DEFAULT_JSON_OUTPUT = SCRIPT_DIR / "benchmark_results.json"
 
 SPHERE_RADIAL_NOISE = 0.02
 
@@ -265,6 +268,7 @@ def populate_template(template_path: Path, output_path: Path, rows: list[dict[st
         filt = row["filtration"]
         tokens[f"{prefix}_{filt}_time"] = format_time_latex(float(row["total_ms"]))
         tokens[f"{prefix}_{filt}_mem"] = format_mem_latex(float(row["peak_mib"]))
+        tokens[f"{prefix}_{filt}_crit"] = format_int_latex(int(row["num_corners"]))
 
     text = template_path.read_text(encoding="utf-8")
 
@@ -277,6 +281,27 @@ def populate_template(template_path: Path, output_path: Path, rows: list[dict[st
 
     populated = re.sub(r"\{\{([a-zA-Z0-9_]+)\}\}", _replace, text)
     output_path.write_text(populated, encoding="utf-8")
+
+
+def write_json_results(
+    json_path: Path,
+    rows: list[dict[str, Any]],
+    chalc_ver: str,
+) -> None:
+    """Write benchmark metadata and per-case results to ``json_path``."""
+    payload = {
+        "metadata": {
+            "timestamp_utc": datetime.datetime.now(datetime.UTC).isoformat(),
+            "chalc_version": chalc_ver,
+            "numpy_version": importlib.metadata.version("numpy"),
+            "python_version": platform.python_version(),
+            "platform": platform.platform(),
+            "cpu_count": os.cpu_count(),
+            "sphere_radial_noise": SPHERE_RADIAL_NOISE,
+        },
+        "results": rows,
+    }
+    json_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:
@@ -302,6 +327,18 @@ def main() -> None:
         default=DEFAULT_OUTPUT,
         help="Output path for the populated LaTeX table.",
     )
+    parser.add_argument(
+        "--json-output",
+        type=Path,
+        default=DEFAULT_JSON_OUTPUT,
+        help="Output path for the raw JSON benchmark data dump.",
+    )
+    parser.add_argument(
+        "--from-json",
+        type=Path,
+        default=None,
+        help="Skip running benchmarks and populate --output directly from an existing JSON dump.",
+    )
     args = parser.parse_args()
 
     if args.worker:
@@ -310,13 +347,20 @@ def main() -> None:
         print(json.dumps(result))
         return
 
+    if args.from_json is not None:
+        payload = json.loads(args.from_json.read_text(encoding="utf-8"))
+        rows = payload["results"] if isinstance(payload, dict) else payload
+        populate_template(args.template, args.output, rows)
+        print(f"Populated LaTeX table from {args.from_json} written to: {args.output}")
+        return
+
     chalc_ver = importlib.metadata.version("chalc")
     print(
         f"Running multiparameter chromatic benchmarks "
         f"(chalc {chalc_ver}, Python {platform.python_version()}, {os.cpu_count()} logical cores)"
     )
 
-    rows: list[dict[str, Any]] = []
+    rows = []
     for dist, dim, num_colours, grid_res, n_values in BENCHMARK_CONFIGS:
         for n in n_values:
             for filt_name in FILTRATIONS:
@@ -333,8 +377,10 @@ def main() -> None:
                     flush=True,
                 )
 
+    write_json_results(args.json_output, rows, chalc_ver)
     populate_template(args.template, args.output, rows)
-    print(f"\nPopulated LaTeX table written to: {args.output}")
+    print(f"\nRaw JSON benchmark data written to: {args.json_output}")
+    print(f"Populated LaTeX table written to: {args.output}")
 
 
 if __name__ == "__main__":
