@@ -1,46 +1,46 @@
-\begin{table}[p]
-\centering
-\begin{adjustbox}{max width=\textheight, angle=90}
-\begin{tblr}{
-	colspec = {c c r c r r r r r r r r r r},
-	colsep = 0.5em,
-	row{1,2} = {font=\bfseries},
-	cell{1}{1} = {r=2}{c},
-	cell{1}{2} = {r=2}{c},
-	cell{1}{3} = {r=2}{r},
-	cell{1}{4} = {r=2}{c},
-	cell{1}{5} = {r=2}{r},
-	cell{1}{6} = {c=3}{c},
-	cell{1}{9} = {c=3}{c},
-	cell{1}{12} = {c=3}{c},
-}
-\hline[0.8pt]
-$d$ & $s$ & $n$ & Grid size & \# simplices & Alpha & & & Delaunay--\Cech & & & Delaunay--Rips & & \\
-\cline[0.4pt]{6-8} \cline[0.4pt]{9-11} \cline[0.4pt]{12-14}
-& & & & & Time & Mem. & \# crit. & Time & Mem. & \# crit. & Time & Mem. & \# crit. \\
-\hline[0.5pt]
-\SetCell[c=14]{l} \textit{Uniform in $[0, 1]^d$} & & & & & & & & & & & & & \\
-\hline[0.3pt]
-2 & 2 & 1\,000 & $50^2$ & {{uniform_2d_2c_1000_simplices}} & {{uniform_2d_2c_1000_alpha_time}} & {{uniform_2d_2c_1000_alpha_mem}} & {{uniform_2d_2c_1000_alpha_crit}} & {{uniform_2d_2c_1000_delaunay_cech_time}} & {{uniform_2d_2c_1000_delaunay_cech_mem}} & {{uniform_2d_2c_1000_delaunay_cech_crit}} & {{uniform_2d_2c_1000_delaunay_rips_time}} & {{uniform_2d_2c_1000_delaunay_rips_mem}} & {{uniform_2d_2c_1000_delaunay_rips_crit}} \\
-2 & 2 & 5\,000 & $50^2$ & {{uniform_2d_2c_5000_simplices}} & {{uniform_2d_2c_5000_alpha_time}} & {{uniform_2d_2c_5000_alpha_mem}} & {{uniform_2d_2c_5000_alpha_crit}} & {{uniform_2d_2c_5000_delaunay_cech_time}} & {{uniform_2d_2c_5000_delaunay_cech_mem}} & {{uniform_2d_2c_5000_delaunay_cech_crit}} & {{uniform_2d_2c_5000_delaunay_rips_time}} & {{uniform_2d_2c_5000_delaunay_rips_mem}} & {{uniform_2d_2c_5000_delaunay_rips_crit}} \\
-2 & 3 & 1\,000 & $12^3$ & {{uniform_2d_3c_1000_simplices}} & {{uniform_2d_3c_1000_alpha_time}} & {{uniform_2d_3c_1000_alpha_mem}} & {{uniform_2d_3c_1000_alpha_crit}} & {{uniform_2d_3c_1000_delaunay_cech_time}} & {{uniform_2d_3c_1000_delaunay_cech_mem}} & {{uniform_2d_3c_1000_delaunay_cech_crit}} & {{uniform_2d_3c_1000_delaunay_rips_time}} & {{uniform_2d_3c_1000_delaunay_rips_mem}} & {{uniform_2d_3c_1000_delaunay_rips_crit}} \\
-2 & 3 & 5\,000 & $12^3$ & {{uniform_2d_3c_5000_simplices}} & {{uniform_2d_3c_5000_alpha_time}} & {{uniform_2d_3c_5000_alpha_mem}} & {{uniform_2d_3c_5000_alpha_crit}} & {{uniform_2d_3c_5000_delaunay_cech_time}} & {{uniform_2d_3c_5000_delaunay_cech_mem}} & {{uniform_2d_3c_5000_delaunay_cech_crit}} & {{uniform_2d_3c_5000_delaunay_rips_time}} & {{uniform_2d_3c_5000_delaunay_rips_mem}} & {{uniform_2d_3c_5000_delaunay_rips_crit}} \\
-3 & 2 & 1\,000 & $50^2$ & {{uniform_3d_2c_1000_simplices}} & {{uniform_3d_2c_1000_alpha_time}} & {{uniform_3d_2c_1000_alpha_mem}} & {{uniform_3d_2c_1000_alpha_crit}} & {{uniform_3d_2c_1000_delaunay_cech_time}} & {{uniform_3d_2c_1000_delaunay_cech_mem}} & {{uniform_3d_2c_1000_delaunay_cech_crit}} & {{uniform_3d_2c_1000_delaunay_rips_time}} & {{uniform_3d_2c_1000_delaunay_rips_mem}} & {{uniform_3d_2c_1000_delaunay_rips_crit}} \\
-3 & 2 & 5\,000 & $50^2$ & {{uniform_3d_2c_5000_simplices}} & {{uniform_3d_2c_5000_alpha_time}} & {{uniform_3d_2c_5000_alpha_mem}} & {{uniform_3d_2c_5000_alpha_crit}} & {{uniform_3d_2c_5000_delaunay_cech_time}} & {{uniform_3d_2c_5000_delaunay_cech_mem}} & {{uniform_3d_2c_5000_delaunay_cech_crit}} & {{uniform_3d_2c_5000_delaunay_rips_time}} & {{uniform_3d_2c_5000_delaunay_rips_mem}} & {{uniform_3d_2c_5000_delaunay_rips_crit}} \\
-3 & 3 & 1\,000 & $12^3$ & {{uniform_3d_3c_1000_simplices}} & {{uniform_3d_3c_1000_alpha_time}} & {{uniform_3d_3c_1000_alpha_mem}} & {{uniform_3d_3c_1000_alpha_crit}} & {{uniform_3d_3c_1000_delaunay_cech_time}} & {{uniform_3d_3c_1000_delaunay_cech_mem}} & {{uniform_3d_3c_1000_delaunay_cech_crit}} & {{uniform_3d_3c_1000_delaunay_rips_time}} & {{uniform_3d_3c_1000_delaunay_rips_mem}} & {{uniform_3d_3c_1000_delaunay_rips_crit}} \\
-3 & 3 & 5\,000 & $12^3$ & {{uniform_3d_3c_5000_simplices}} & {{uniform_3d_3c_5000_alpha_time}} & {{uniform_3d_3c_5000_alpha_mem}} & {{uniform_3d_3c_5000_alpha_crit}} & {{uniform_3d_3c_5000_delaunay_cech_time}} & {{uniform_3d_3c_5000_delaunay_cech_mem}} & {{uniform_3d_3c_5000_delaunay_cech_crit}} & {{uniform_3d_3c_5000_delaunay_rips_time}} & {{uniform_3d_3c_5000_delaunay_rips_mem}} & {{uniform_3d_3c_5000_delaunay_rips_crit}} \\
-\hline[0.5pt]
-\SetCell[c=14]{l} \textit{Noisy unit sphere $S^{d-1} \subset \mathbb{R}^d$ ($\sigma = 0.02$)} & & & & & & & & & & & & & \\
-\hline[0.3pt]
-2 & 2 & 1\,000 & $50^2$ & {{sphere_2d_2c_1000_simplices}} & {{sphere_2d_2c_1000_alpha_time}} & {{sphere_2d_2c_1000_alpha_mem}} & {{sphere_2d_2c_1000_alpha_crit}} & {{sphere_2d_2c_1000_delaunay_cech_time}} & {{sphere_2d_2c_1000_delaunay_cech_mem}} & {{sphere_2d_2c_1000_delaunay_cech_crit}} & {{sphere_2d_2c_1000_delaunay_rips_time}} & {{sphere_2d_2c_1000_delaunay_rips_mem}} & {{sphere_2d_2c_1000_delaunay_rips_crit}} \\
-2 & 2 & 5\,000 & $50^2$ & {{sphere_2d_2c_5000_simplices}} & {{sphere_2d_2c_5000_alpha_time}} & {{sphere_2d_2c_5000_alpha_mem}} & {{sphere_2d_2c_5000_alpha_crit}} & {{sphere_2d_2c_5000_delaunay_cech_time}} & {{sphere_2d_2c_5000_delaunay_cech_mem}} & {{sphere_2d_2c_5000_delaunay_cech_crit}} & {{sphere_2d_2c_5000_delaunay_rips_time}} & {{sphere_2d_2c_5000_delaunay_rips_mem}} & {{sphere_2d_2c_5000_delaunay_rips_crit}} \\
-2 & 3 & 1\,000 & $12^3$ & {{sphere_2d_3c_1000_simplices}} & {{sphere_2d_3c_1000_alpha_time}} & {{sphere_2d_3c_1000_alpha_mem}} & {{sphere_2d_3c_1000_alpha_crit}} & {{sphere_2d_3c_1000_delaunay_cech_time}} & {{sphere_2d_3c_1000_delaunay_cech_mem}} & {{sphere_2d_3c_1000_delaunay_cech_crit}} & {{sphere_2d_3c_1000_delaunay_rips_time}} & {{sphere_2d_3c_1000_delaunay_rips_mem}} & {{sphere_2d_3c_1000_delaunay_rips_crit}} \\
-2 & 3 & 5\,000 & $12^3$ & {{sphere_2d_3c_5000_simplices}} & {{sphere_2d_3c_5000_alpha_time}} & {{sphere_2d_3c_5000_alpha_mem}} & {{sphere_2d_3c_5000_alpha_crit}} & {{sphere_2d_3c_5000_delaunay_cech_time}} & {{sphere_2d_3c_5000_delaunay_cech_mem}} & {{sphere_2d_3c_5000_delaunay_cech_crit}} & {{sphere_2d_3c_5000_delaunay_rips_time}} & {{sphere_2d_3c_5000_delaunay_rips_mem}} & {{sphere_2d_3c_5000_delaunay_rips_crit}} \\
-3 & 2 & 1\,000 & $50^2$ & {{sphere_3d_2c_1000_simplices}} & {{sphere_3d_2c_1000_alpha_time}} & {{sphere_3d_2c_1000_alpha_mem}} & {{sphere_3d_2c_1000_alpha_crit}} & {{sphere_3d_2c_1000_delaunay_cech_time}} & {{sphere_3d_2c_1000_delaunay_cech_mem}} & {{sphere_3d_2c_1000_delaunay_cech_crit}} & {{sphere_3d_2c_1000_delaunay_rips_time}} & {{sphere_3d_2c_1000_delaunay_rips_mem}} & {{sphere_3d_2c_1000_delaunay_rips_crit}} \\
-3 & 2 & 5\,000 & $50^2$ & {{sphere_3d_2c_5000_simplices}} & {{sphere_3d_2c_5000_alpha_time}} & {{sphere_3d_2c_5000_alpha_mem}} & {{sphere_3d_2c_5000_alpha_crit}} & {{sphere_3d_2c_5000_delaunay_cech_time}} & {{sphere_3d_2c_5000_delaunay_cech_mem}} & {{sphere_3d_2c_5000_delaunay_cech_crit}} & {{sphere_3d_2c_5000_delaunay_rips_time}} & {{sphere_3d_2c_5000_delaunay_rips_mem}} & {{sphere_3d_2c_5000_delaunay_rips_crit}} \\
-3 & 3 & 1\,000 & $12^3$ & {{sphere_3d_3c_1000_simplices}} & {{sphere_3d_3c_1000_alpha_time}} & {{sphere_3d_3c_1000_alpha_mem}} & {{sphere_3d_3c_1000_alpha_crit}} & {{sphere_3d_3c_1000_delaunay_cech_time}} & {{sphere_3d_3c_1000_delaunay_cech_mem}} & {{sphere_3d_3c_1000_delaunay_cech_crit}} & {{sphere_3d_3c_1000_delaunay_rips_time}} & {{sphere_3d_3c_1000_delaunay_rips_mem}} & {{sphere_3d_3c_1000_delaunay_rips_crit}} \\
-3 & 3 & 5\,000 & $12^3$ & {{sphere_3d_3c_5000_simplices}} & {{sphere_3d_3c_5000_alpha_time}} & {{sphere_3d_3c_5000_alpha_mem}} & {{sphere_3d_3c_5000_alpha_crit}} & {{sphere_3d_3c_5000_delaunay_cech_time}} & {{sphere_3d_3c_5000_delaunay_cech_mem}} & {{sphere_3d_3c_5000_delaunay_cech_crit}} & {{sphere_3d_3c_5000_delaunay_rips_time}} & {{sphere_3d_3c_5000_delaunay_rips_mem}} & {{sphere_3d_3c_5000_delaunay_rips_crit}} \\
-\hline[0.8pt]
-\end{tblr}
-\end{adjustbox}
-\end{table}
+\begin{landscape}
+	\begin{table}[p]\centering
+		\begin{tblr}{
+			colspec = {|c c r c r | r r r | r r r | r r r|},
+			colsep = 0.5em,
+			row{1,2} = {font=\bfseries},
+			cell{1}{1} = {r=2}{c},
+			cell{1}{2} = {r=2}{c},
+			cell{1}{3} = {r=2}{c},
+			cell{1}{4} = {r=2}{c},
+			cell{1}{5} = {r=2}{r},
+			cell{1}{6} = {c=3}{c},
+			cell{1}{9} = {c=3}{c},
+			cell{1}{12} = {c=3}{c},
+		}
+			\hline[0.8pt]
+			$d$ & $s$ & $n$ & Grid size & \# simplices & Alpha & & & Delaunay--\Cech & & & Delaunay--Rips & & \\
+			& & & & & Time & Mem. & \# crit. & Time & Mem. & \# crit. & Time & Mem. & \# crit. \\
+			\hline[0.5pt]
+			\SetCell[c=14]{l} \textit{Uniform in $[0, 1]^d$} & & & & & & & & & & & & & \\
+			\hline[0.3pt]
+			2 & 2 & 1000 & $50 \times 50$ & {{uniform_2d_2c_1000_simplices}} & {{uniform_2d_2c_1000_alpha_time}} & {{uniform_2d_2c_1000_alpha_mem}} & {{uniform_2d_2c_1000_alpha_crit}} & {{uniform_2d_2c_1000_delaunay_cech_time}} & {{uniform_2d_2c_1000_delaunay_cech_mem}} & {{uniform_2d_2c_1000_delaunay_cech_crit}} & {{uniform_2d_2c_1000_delaunay_rips_time}} & {{uniform_2d_2c_1000_delaunay_rips_mem}} & {{uniform_2d_2c_1000_delaunay_rips_crit}} \\
+			2 & 2 & 5000 & $50 \times 50$ & {{uniform_2d_2c_5000_simplices}} & {{uniform_2d_2c_5000_alpha_time}} & {{uniform_2d_2c_5000_alpha_mem}} & {{uniform_2d_2c_5000_alpha_crit}} & {{uniform_2d_2c_5000_delaunay_cech_time}} & {{uniform_2d_2c_5000_delaunay_cech_mem}} & {{uniform_2d_2c_5000_delaunay_cech_crit}} & {{uniform_2d_2c_5000_delaunay_rips_time}} & {{uniform_2d_2c_5000_delaunay_rips_mem}} & {{uniform_2d_2c_5000_delaunay_rips_crit}} \\
+			2 & 3 & 1000 & $12 \times 12 \times 12$ & {{uniform_2d_3c_1000_simplices}} & {{uniform_2d_3c_1000_alpha_time}} & {{uniform_2d_3c_1000_alpha_mem}} & {{uniform_2d_3c_1000_alpha_crit}} & {{uniform_2d_3c_1000_delaunay_cech_time}} & {{uniform_2d_3c_1000_delaunay_cech_mem}} & {{uniform_2d_3c_1000_delaunay_cech_crit}} & {{uniform_2d_3c_1000_delaunay_rips_time}} & {{uniform_2d_3c_1000_delaunay_rips_mem}} & {{uniform_2d_3c_1000_delaunay_rips_crit}} \\
+			2 & 3 & 5000 & $12 \times 12 \times 12$ & {{uniform_2d_3c_5000_simplices}} & {{uniform_2d_3c_5000_alpha_time}} & {{uniform_2d_3c_5000_alpha_mem}} & {{uniform_2d_3c_5000_alpha_crit}} & {{uniform_2d_3c_5000_delaunay_cech_time}} & {{uniform_2d_3c_5000_delaunay_cech_mem}} & {{uniform_2d_3c_5000_delaunay_cech_crit}} & {{uniform_2d_3c_5000_delaunay_rips_time}} & {{uniform_2d_3c_5000_delaunay_rips_mem}} & {{uniform_2d_3c_5000_delaunay_rips_crit}} \\
+			3 & 2 & 1000 & $50 \times 50$ & {{uniform_3d_2c_1000_simplices}} & {{uniform_3d_2c_1000_alpha_time}} & {{uniform_3d_2c_1000_alpha_mem}} & {{uniform_3d_2c_1000_alpha_crit}} & {{uniform_3d_2c_1000_delaunay_cech_time}} & {{uniform_3d_2c_1000_delaunay_cech_mem}} & {{uniform_3d_2c_1000_delaunay_cech_crit}} & {{uniform_3d_2c_1000_delaunay_rips_time}} & {{uniform_3d_2c_1000_delaunay_rips_mem}} & {{uniform_3d_2c_1000_delaunay_rips_crit}} \\
+			3 & 2 & 5000 & $50 \times 50$ & {{uniform_3d_2c_5000_simplices}} & {{uniform_3d_2c_5000_alpha_time}} & {{uniform_3d_2c_5000_alpha_mem}} & {{uniform_3d_2c_5000_alpha_crit}} & {{uniform_3d_2c_5000_delaunay_cech_time}} & {{uniform_3d_2c_5000_delaunay_cech_mem}} & {{uniform_3d_2c_5000_delaunay_cech_crit}} & {{uniform_3d_2c_5000_delaunay_rips_time}} & {{uniform_3d_2c_5000_delaunay_rips_mem}} & {{uniform_3d_2c_5000_delaunay_rips_crit}} \\
+			3 & 3 & 1000 & $12 \times 12 \times 12$ & {{uniform_3d_3c_1000_simplices}} & {{uniform_3d_3c_1000_alpha_time}} & {{uniform_3d_3c_1000_alpha_mem}} & {{uniform_3d_3c_1000_alpha_crit}} & {{uniform_3d_3c_1000_delaunay_cech_time}} & {{uniform_3d_3c_1000_delaunay_cech_mem}} & {{uniform_3d_3c_1000_delaunay_cech_crit}} & {{uniform_3d_3c_1000_delaunay_rips_time}} & {{uniform_3d_3c_1000_delaunay_rips_mem}} & {{uniform_3d_3c_1000_delaunay_rips_crit}} \\
+			3 & 3 & 5000 & $12 \times 12 \times 12$ & {{uniform_3d_3c_5000_simplices}} & {{uniform_3d_3c_5000_alpha_time}} & {{uniform_3d_3c_5000_alpha_mem}} & {{uniform_3d_3c_5000_alpha_crit}} & {{uniform_3d_3c_5000_delaunay_cech_time}} & {{uniform_3d_3c_5000_delaunay_cech_mem}} & {{uniform_3d_3c_5000_delaunay_cech_crit}} & {{uniform_3d_3c_5000_delaunay_rips_time}} & {{uniform_3d_3c_5000_delaunay_rips_mem}} & {{uniform_3d_3c_5000_delaunay_rips_crit}} \\
+			\hline[0.5pt]
+			\SetCell[c=14]{l} \textit{Noisy unit sphere $S^{d-1} \subset \mathbb{R}^d$ ($\sigma = 0.02$)} & & & & & & & & & & & & & \\
+			\hline[0.3pt]
+			2 & 2 & 1000 & $50 \times 50$ & {{sphere_2d_2c_1000_simplices}} & {{sphere_2d_2c_1000_alpha_time}} & {{sphere_2d_2c_1000_alpha_mem}} & {{sphere_2d_2c_1000_alpha_crit}} & {{sphere_2d_2c_1000_delaunay_cech_time}} & {{sphere_2d_2c_1000_delaunay_cech_mem}} & {{sphere_2d_2c_1000_delaunay_cech_crit}} & {{sphere_2d_2c_1000_delaunay_rips_time}} & {{sphere_2d_2c_1000_delaunay_rips_mem}} & {{sphere_2d_2c_1000_delaunay_rips_crit}} \\
+			2 & 2 & 5000 & $50 \times 50$ & {{sphere_2d_2c_5000_simplices}} & {{sphere_2d_2c_5000_alpha_time}} & {{sphere_2d_2c_5000_alpha_mem}} & {{sphere_2d_2c_5000_alpha_crit}} & {{sphere_2d_2c_5000_delaunay_cech_time}} & {{sphere_2d_2c_5000_delaunay_cech_mem}} & {{sphere_2d_2c_5000_delaunay_cech_crit}} & {{sphere_2d_2c_5000_delaunay_rips_time}} & {{sphere_2d_2c_5000_delaunay_rips_mem}} & {{sphere_2d_2c_5000_delaunay_rips_crit}} \\
+			2 & 3 & 1000 & $12 \times 12 \times 12$ & {{sphere_2d_3c_1000_simplices}} & {{sphere_2d_3c_1000_alpha_time}} & {{sphere_2d_3c_1000_alpha_mem}} & {{sphere_2d_3c_1000_alpha_crit}} & {{sphere_2d_3c_1000_delaunay_cech_time}} & {{sphere_2d_3c_1000_delaunay_cech_mem}} & {{sphere_2d_3c_1000_delaunay_cech_crit}} & {{sphere_2d_3c_1000_delaunay_rips_time}} & {{sphere_2d_3c_1000_delaunay_rips_mem}} & {{sphere_2d_3c_1000_delaunay_rips_crit}} \\
+			2 & 3 & 5000 & $12 \times 12 \times 12$ & {{sphere_2d_3c_5000_simplices}} & {{sphere_2d_3c_5000_alpha_time}} & {{sphere_2d_3c_5000_alpha_mem}} & {{sphere_2d_3c_5000_alpha_crit}} & {{sphere_2d_3c_5000_delaunay_cech_time}} & {{sphere_2d_3c_5000_delaunay_cech_mem}} & {{sphere_2d_3c_5000_delaunay_cech_crit}} & {{sphere_2d_3c_5000_delaunay_rips_time}} & {{sphere_2d_3c_5000_delaunay_rips_mem}} & {{sphere_2d_3c_5000_delaunay_rips_crit}} \\
+			3 & 2 & 1000 & $50 \times 50$ & {{sphere_3d_2c_1000_simplices}} & {{sphere_3d_2c_1000_alpha_time}} & {{sphere_3d_2c_1000_alpha_mem}} & {{sphere_3d_2c_1000_alpha_crit}} & {{sphere_3d_2c_1000_delaunay_cech_time}} & {{sphere_3d_2c_1000_delaunay_cech_mem}} & {{sphere_3d_2c_1000_delaunay_cech_crit}} & {{sphere_3d_2c_1000_delaunay_rips_time}} & {{sphere_3d_2c_1000_delaunay_rips_mem}} & {{sphere_3d_2c_1000_delaunay_rips_crit}} \\
+			3 & 2 & 5000 & $50 \times 50$ & {{sphere_3d_2c_5000_simplices}} & {{sphere_3d_2c_5000_alpha_time}} & {{sphere_3d_2c_5000_alpha_mem}} & {{sphere_3d_2c_5000_alpha_crit}} & {{sphere_3d_2c_5000_delaunay_cech_time}} & {{sphere_3d_2c_5000_delaunay_cech_mem}} & {{sphere_3d_2c_5000_delaunay_cech_crit}} & {{sphere_3d_2c_5000_delaunay_rips_time}} & {{sphere_3d_2c_5000_delaunay_rips_mem}} & {{sphere_3d_2c_5000_delaunay_rips_crit}} \\
+			3 & 3 & 1000 & $12 \times 12 \times 12$ & {{sphere_3d_3c_1000_simplices}} & {{sphere_3d_3c_1000_alpha_time}} & {{sphere_3d_3c_1000_alpha_mem}} & {{sphere_3d_3c_1000_alpha_crit}} & {{sphere_3d_3c_1000_delaunay_cech_time}} & {{sphere_3d_3c_1000_delaunay_cech_mem}} & {{sphere_3d_3c_1000_delaunay_cech_crit}} & {{sphere_3d_3c_1000_delaunay_rips_time}} & {{sphere_3d_3c_1000_delaunay_rips_mem}} & {{sphere_3d_3c_1000_delaunay_rips_crit}} \\
+			3 & 3 & 5000 & $12 \times 12 \times 12$ & {{sphere_3d_3c_5000_simplices}} & {{sphere_3d_3c_5000_alpha_time}} & {{sphere_3d_3c_5000_alpha_mem}} & {{sphere_3d_3c_5000_alpha_crit}} & {{sphere_3d_3c_5000_delaunay_cech_time}} & {{sphere_3d_3c_5000_delaunay_cech_mem}} & {{sphere_3d_3c_5000_delaunay_cech_crit}} & {{sphere_3d_3c_5000_delaunay_rips_time}} & {{sphere_3d_3c_5000_delaunay_rips_mem}} & {{sphere_3d_3c_5000_delaunay_rips_crit}} \\
+			\hline[0.8pt]
+		\end{tblr}
+		\caption{}
+		\label{tbl: numerical experiments}
+	\end{table}
+\end{landscape}

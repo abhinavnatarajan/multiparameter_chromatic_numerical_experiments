@@ -234,29 +234,29 @@ def run_worker_subprocess(
 
 
 def format_int_latex(value: int) -> str:
-    """Format an integer with LaTeX thin spaces (``\\,``) as thousands separators."""
-    return f"{value:,}".replace(",", r"\,")
+    """Format an integer without thousands separators."""
+    return str(value)
 
 
 def format_time_latex(ms: float) -> str:
-    """Format a duration in milliseconds as a concise LaTeX string."""
+    """Format a duration in milliseconds as a concise LaTeX string without spaces."""
     if ms < 100.0:
-        return f"{ms:.1f}\\,ms"
+        return f"{ms:.1f}ms"
     if ms < 1000.0:
-        return f"{ms:.0f}\\,ms"
+        return f"{ms:.0f}ms"
     secs = ms / 1000.0
     if secs < 10.0:
-        return f"{secs:.2f}\\,s"
-    return f"{secs:.1f}\\,s"
+        return f"{secs:.2f}s"
+    return f"{secs:.1f}s"
 
 
 def format_mem_latex(mib: float) -> str:
-    """Format a memory footprint in MiB as a concise LaTeX string."""
+    """Format a memory footprint in MiB as a concise LaTeX string without spaces."""
     if mib < 10.0:
-        return f"{mib:.1f}\\,MiB"
+        return f"{mib:.1f}MiB"
     if mib < 1024.0:
-        return f"{mib:.0f}\\,MiB"
-    return f"{mib / 1024.0:.2f}\\,GiB"
+        return f"{mib:.0f}MiB"
+    return f"{mib / 1024.0:.2f}GiB"
 
 
 def populate_template(template_path: Path, output_path: Path, rows: list[dict[str, Any]]) -> None:
