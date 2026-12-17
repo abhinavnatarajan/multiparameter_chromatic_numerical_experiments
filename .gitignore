@@ -1,0 +1,7 @@
+# Populated LaTeX table written by benchmark.py
+benchmark_table.tex
+
+# Python / uv artifacts
+__pycache__/
+*.py[cod]
+.venv/
